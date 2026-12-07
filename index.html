@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Náš adventní stromeček pro Niki ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-top: #071324;
+            --bg-bottom: #0d2238;
+            --tree-glow: rgba(251, 191, 36, 0.14);
+            --ornament-bg: #13312a;
+            --ornament-border: #2f6f5e;
+            --gold: #fbbf24;
+            --gold-dark: #d97706;
+            --opened-bg: #fffbeb;
+            --opened-text: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: radial-gradient(circle at 50% 15%, #16324f 0%, var(--bg-top) 55%, #050c17 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem 3.5rem;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Jemná záře za stromečkem */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 14%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(680px, 95vw);
+            height: min(680px, 95vw);
+            background: radial-gradient(circle, var(--tree-glow) 0%, rgba(16, 185, 129, 0.05) 45%, transparent 72%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 1.8rem;
+            z-index: 2;
+            max-width: 580px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(251, 191, 36, 0.14);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            color: var(--gold);
+            padding: 0.3rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            letter-spacing: 0.02em;
+        }
+
+        h1 {
+            font-family: 'Caveat', cursive;
+            font-size: clamp(2.5rem, 6vw, 3.6rem);
+            line-height: 1.05;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            text-shadow: 0 3px 16px rgba(251, 191, 36, 0.28);
+        }
+
+        p.subtitle {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Rozvržení stromečku */
+        .tree-wrapper {
+            width: 100%;
+            max-width: 760px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+            z-index: 2;
+            position: relative;
+        }
+
+        .tree-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: clamp(0.45rem, 1.5vw, 0.85rem);
+            width: 100%;
+        }
+
+        .door {
+            --size: clamp(48px, 8.2vw, 76px);
+            width: var(--size);
+            height: var(--size);
+            background: linear-gradient(145deg, #173b32 0%, #0e241f 100%);
+            border: 2px solid var(--ornament-border);
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(1.05rem, 2.5vw, 1.45rem);
+            font-weight: 700;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+            position: relative;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            user-select: none;
+            flex-shrink: 0;
+        }
+
+        .door:hover:not(.locked) {
+            transform: translateY(-4px) scale(1.06);
+            border-color: var(--gold);
+            box-shadow: 0 10px 22px rgba(251, 191, 36, 0.25);
+        }
+
+        /* Hvězda na vrcholu (24. prosince) */
+        .door.star-door {
+            --size: clamp(60px, 10vw, 88px);
+            border-radius: 50%;
+            background: linear-gradient(145deg, #f59e0b 0%, #b45309 100%);
+            border-color: #fde68a;
+            color: #fffbeb;
+            box-shadow: 0 0 28px rgba(251, 191, 36, 0.45);
+        }
+
+        .door.star-door:hover:not(.locked) {
+            box-shadow: 0 0 36px rgba(251, 191, 36, 0.7);
+        }
+
+        .door.locked {
+            opacity: 0.48;
+            cursor: not-allowed;
+            background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+            border-color: #334155;
+        }
+
+        .door.locked::after {
+            content: '🔒';
+            font-size: 0.65rem;
+            position: absolute;
+            bottom: 4px;
+            right: 5px;
+            opacity: 0.8;
+        }
+
+        .door.opened {
+            background: linear-gradient(145deg, #fffbeb 0%, #fef3c7 100%);
+            color: var(--opened-text);
+            border-color: var(--gold);
+            box-shadow: 0 6px 16px rgba(251, 191, 36, 0.22);
+        }
+
+        .door.opened::after {
+            content: '✨';
+            font-size: 0.75rem;
+            position: absolute;
+            top: 3px;
+            right: 5px;
+        }
+
+        /* Kmen stromku */
+        .trunk {
+            width: clamp(68px, 12vw, 104px);
+            height: clamp(34px, 5vw, 48px);
+            background: linear-gradient(180deg, #5c3a21 0%, #3b2312 100%);
+            border: 2px solid #7c4d2b;
+            border-radius: 10px;
+            margin-top: 0.15rem;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: #fde68a;
+            letter-spacing: 0.04em;
+        }
+
+        .legend {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            z-index: 2;
+        }
+
+        /* Modální okno se zprávou */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 12, 23, 0.82);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 100;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-card {
+            background: linear-gradient(180deg, #fffdf7 0%, #fef3c7 100%);
+            color: var(--opened-text);
+            padding: 2rem 1.75rem;
+            border-radius: 24px;
+            max-width: 470px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+            border: 3px solid var(--gold);
+            transform: scale(0.92);
+            transition: transform 0.25s ease;
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: scale(1);
+        }
+
+        .modal-chapter {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #b45309;
+            margin-bottom: 0.25rem;
+        }
+
+        .modal-day {
+            font-family: 'Caveat', cursive;
+            font-size: 2.3rem;
+            color: var(--gold-dark);
+            margin-bottom: 0.85rem;
+            line-height: 1.1;
+        }
+
+        .modal-text {
+            font-size: 1.12rem;
+            line-height: 1.62;
+            margin-bottom: 1.6rem;
+            white-space: pre-line;
+            color: #1e293b;
+        }
+
+        .close-btn {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: #fff;
+            border: none;
+            padding: 0.75rem 2rem;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: transform 0.15s ease, filter 0.2s ease;
+            font-family: 'Quicksand', sans-serif;
+            box-shadow: 0 6px 14px rgba(217, 119, 6, 0.35);
+        }
+
+        .close-btn:hover {
+            filter: brightness(1.06);
+            transform: translateY(-1px);
+        }
+
+        /* Sněžení */
+        .snowflake {
+            position: fixed;
+            top: -12px;
+            color: #ffffff;
+            user-select: none;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.45;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(108vh);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="badge">🎄 Příběh na 24 kapitol • Jen pro Niki</div>
+        <h1>Náš adventní stromeček</h1>
+        <p class="subtitle">Každé okénko odkrývá další kousek našeho prosincového příběhu a malou připomínku, jak moc pro mě znamenáš.</p>
+    </header>
+
+    <div class="tree-wrapper" id="tree"></div>
+
+    <div class="legend">
+        <span>✨ Otevřené okénko</span>
+        <span>🔒 Odemkne se v daný den</span>
+        <span>⭐ 24. prosince na špičce</span>
+    </div>
+
+    <div class="modal-overlay" id="modal">
+        <div class="modal-card">
+            <div class="modal-chapter" id="modalChapter"></div>
+            <div class="modal-day" id="modalTitle"></div>
+            <div class="modal-text" id="modalMessage"></div>
+            <button class="close-btn" onclick="closeModal()">Zavřít</button>
+        </div>
+    </div>
+
+    <script>
+        const zpravy = {
+            1: "Tady začíná náš malý prosincový příběh, Niki. Chtěl jsem ti vytvořit místo, kde tě každý den bude čekat něco hezkého jen pro tebe.",
+            2: "Hned na začátku chci, abys věděla, proč to dělám: záleží mi na tobě a mám tě moc rád. Chci, aby ti každý den přinesl aspoň malý úsměv.",
+            3: "Už první dny mi připomínají, jak moc mi zlepšuješ náladu, když se ozveš. Nerad bych o tenhle náš kontakt někdy přišel.",
+            4: "Vím, že v tomhle období umí být škola i praxe někdy náročné. O to víc si přeju, aby ti dnešek přinesl klid a žádné zbytečné starosti.",
+            5: "Na Mikuláše ten příběh posuneme o kousek dál: líbíš se mi, jsi mi moc sympatická a mám radost z každé chvíle, kdy si spolu napíšeme.",
+            6: "Pamatuješ, jak jsem ti kdysi říkal, že jsem dostal nápad ti něco vytvořit? Tady se ten nápad mění v realitu – protože pro mě hodně znamenáš.",
+            7: "První týden prosince je tu a já si říkám, jak přirozeně si spolu rozumíme. Nechci, aby to mezi námi někdy jen tak vyšumělo.",
+            8: "Když už máme tenhle začátek za sebou, napadá mě zase ten nápad na vánoční trhy nebo něco dobrého. Rád tě někdy pozvu, až nám to oběma vyjde.",
+            9: "V našem prosincovém povídání mám nejradši ty večery, kdy oba vypnete, pustíš si třeba vánoční pohádku nebo Ordinaci a napíšeme si.",
+            10: "Od těch večerů si čím dál víc uvědomuju, jak často na tebe myslím i přes den. Mám tě fakt rád a děláš mi radost.",
+            11: "A protože mi na tobě záleží, chci, abys věděla, že kdyby dneska bylo dníčko na nic, můžeš se ozvat – rád tě podpořím.",
+            12: "Pořád se tě ptám, jestli tě neruším, ale pravda je, že každá tvoje zpráva mi zlepší den. Nerad bych o to přišel.",
+            13: "V tomhle příběhu nesmí chybět jedna věc, o které jsi občas pochybovala: jsi hezká, milá a máš v sobě něco, co mě fakt přitahuje.",
+            14: "Třetí adventní neděle nám dává chvilku zastavit. Přeju ti klid v duši a pocit, že tu je někdo, komu na tobě opravdu záleží.",
+            15: "Přesně před měsícem se mi zdálo o vánočních trzích – a od té doby ten nápad nosím v hlavě dál. Bylo by fajn zažít něco hezkého spolu.",
+            16: "Každým dalším dnem vidím, jak málo stačí, abys mi zvedla náladu. Líbíš se mi čím dál víc.",
+            17: "I když venku bývá zima a mráz, v našem psaní vždycky cítím příjemnou blízkost. Jsem moc rád, že tě mám.",
+            18: "Blížíme se ke konci prosince a mně se pořád víc líbí, jak si sedneme. Moc bych si přál, aby to pokračovalo dál.",
+            19: "Dneska v tom našem tempu udělej pauzu – zalez pod deku, hezky si odpočiň a dobře se vyspinkej. Myslím na tebe.",
+            20: "Čím blíž jsme konci kalendáře, tím jasněji cítím, že mi na tobě záleží doopravdy. Nechci o tebe přijít.",
+            21: "Čtvrtý advent nás vede už přímo k Vánocům. Přeju ti, ať jsou tyhle dny co nejněžnější a nejklidnější.",
+            22: "Tady chci poděkovat za každý večer, kdy sis našla čas odepsat, i když jsi toho měla dost. Fakt si toho moc vážím.",
+            23: "Poslední krok před Štědrým dnem – a jedno přání navíc: moc rád bych s tebou brzy strávil hezký společný čas i naživo.",
+            24: "A tady končí první kapitola, i když doufám, že náš příběh teprve dobře začíná. Šťastné a veselé Vánoce, Niki! 🎄 Líbíš se mi, mám tě moc rád a nechci o tebe přijít."
+        };
+
+        // Řádky stromku od špičky (24) po dolní větve
+        const treeRows = [
+            [24],
+            [22, 23],
+            [19, 20, 21],
+            [15, 16, 17, 18],
+            [10, 11, 12, 13, 14],
+            [4, 5, 6, 7, 8, 9],
+            [1, 2, 3]
+        ];
+
+        const treeEl = document.getElementById('tree');
+        const modal = document.getElementById('modal');
+        const modalChapter = document.getElementById('modalChapter');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalMessage = document.getElementById('modalMessage');
+
+        const now = new Date();
+        const currentMonth = now.getMonth(); // 11 = prosinec
+        const currentDay = now.getDate();
+
+        // Pro testování můžeš dočasně nastavit třeba 24:
+        const maxUnlockedDay = (currentMonth === 11) ? currentDay : 24;
+
+        let openedDoors = JSON.parse(localStorage.getItem('adventTreeOpenedNiki')) || [];
+
+        treeRows.forEach((daysInRow) => {
+            const rowEl = document.createElement('div');
+            rowEl.classList.add('tree-row');
+
+            daysInRow.forEach((day) => {
+                const door = document.createElement('button');
+                door.type = 'button';
+                door.classList.add('door');
+                door.textContent = day === 24 ? '⭐' : day;
+                door.setAttribute('aria-label', `${day}. prosince`);
+
+                if (day === 24) {
+                    door.classList.add('star-door');
+                }
+
+                const isLocked = day > maxUnlockedDay;
+
+                if (isLocked) {
+                    door.classList.add('locked');
+                } else if (openedDoors.includes(day)) {
+                    door.classList.add('opened');
+                }
+
+                door.addEventListener('click', () => {
+                    if (isLocked) {
+                        showModal(
+                            `Kapitola ${day} ze 24`,
+                            `Ještě není ${day}. prosince! 🤫`,
+                            `Tenhle díl našeho příběhu se ti odemkne až ${day}. 12.\nJeště chvíli vydrž! 😊`
+                        );
+                    } else {
+                        if (!openedDoors.includes(day)) {
+                            openedDoors.push(day);
+                            localStorage.setItem('adventTreeOpenedNiki', JSON.stringify(openedDoors));
+                            door.classList.add('opened');
+                        }
+                        showModal(
+                            `Kapitola ${day} ze 24`,
+                            `${day}. prosince ✨`,
+                            zpravy[day] || "Tady na tebe čeká hezký den!"
+                        );
+                    }
+                });
+
+                rowEl.appendChild(door);
+            });
+
+            treeEl.appendChild(rowEl);
+        });
+
+        const trunkEl = document.createElement('div');
+        trunkEl.classList.add('trunk');
+        trunkEl.textContent = '🎄';
+        treeEl.appendChild(trunkEl);
+
+        function showModal(chapter, title, text) {
+            modalChapter.textContent = chapter;
+            modalTitle.textContent = title;
+            modalMessage.textContent = text;
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        function createSnowflake() {
+            const snow = document.createElement('div');
+            snow.classList.add('snowflake');
+            snow.textContent = '❄';
+            snow.style.left = Math.random() * 100 + 'vw';
+            snow.style.fontSize = (Math.random() * 11 + 10) + 'px';
+            snow.style.animationDuration = (Math.random() * 5 + 6) + 's';
+            document.body.appendChild(snow);
+            setTimeout(() => snow.remove(), 11000);
+        }
+        setInterval(createSnowflake, 450);
+    </script>
+</body>
+</html>
