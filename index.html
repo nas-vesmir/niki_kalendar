@@ -52,23 +52,29 @@
         }
 
         header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             text-align: center;
             margin-bottom: 1.4rem;
             z-index: 2;
             max-width: 560px;
+            width: 100%;
             padding: 0 0.5rem;
         }
 
         .badge {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             background: rgba(251, 191, 36, 0.14);
             border: 1px solid rgba(251, 191, 36, 0.35);
             color: var(--gold);
-            padding: 0.3rem 0.85rem;
+            padding: 0.32rem 0.9rem;
             border-radius: 999px;
             font-size: 0.82rem;
             font-weight: 600;
-            margin-bottom: 0.6rem;
+            margin-bottom: 0.65rem;
             letter-spacing: 0.02em;
         }
 
@@ -79,23 +85,25 @@
             color: var(--gold);
             margin-bottom: 0.45rem;
             text-shadow: 0 3px 16px rgba(251, 191, 36, 0.28);
+            width: 100%;
         }
 
         p.subtitle {
             font-size: clamp(0.92rem, 3.6vw, 1.05rem);
             color: var(--text-muted);
             line-height: 1.45;
-            margin-bottom: 0.85rem;
+            margin-bottom: 0.9rem;
+            width: 100%;
         }
 
-        /* Ukazatel průběhu */
         .progress-pill {
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            background: rgba(15, 23, 42, 0.65);
+            justify-content: center;
+            gap: 0.45rem;
+            background: rgba(15, 23, 42, 0.7);
             border: 1px solid rgba(255, 255, 255, 0.14);
-            padding: 0.4rem 1rem;
+            padding: 0.42rem 1.05rem;
             border-radius: 999px;
             font-size: 0.88rem;
             font-weight: 600;
@@ -103,7 +111,7 @@
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
         }
 
-        /* Rozvržení stromečku (přizpůsobené i úzkým mobilům) */
+        /* Rozvržení stromečku */
         .tree-wrapper {
             width: 100%;
             max-width: 740px;
@@ -124,19 +132,18 @@
         }
 
         .door {
-            /* Na nejširší řadě (6 okének) se pohodlně vejde i na 360px displej */
             --size: clamp(44px, 13.5vw, 74px);
             width: var(--size);
             height: var(--size);
             background: linear-gradient(145deg, #173b32 0%, #0e241f 100%);
             border: 2px solid var(--ornament-border);
             border-radius: clamp(12px, 3vw, 16px);
-            display: flex;
-            flex-direction: column;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
             font-size: clamp(0.98rem, 3.8vw, 1.4rem);
             font-weight: 700;
+            line-height: 1;
             color: var(--text-main);
             cursor: pointer;
             touch-action: manipulation;
@@ -159,7 +166,6 @@
             }
         }
 
-        /* Zvýraznění dnešního okénka */
         .door.today {
             border-color: var(--gold);
             animation: todayPulse 2.2s infinite ease-in-out;
@@ -174,7 +180,6 @@
             }
         }
 
-        /* Hvězda na vrcholu (24. prosince) */
         .door.star-door {
             --size: clamp(56px, 16vw, 86px);
             border-radius: 50%;
@@ -194,6 +199,7 @@
         .door.locked::after {
             content: '🔒';
             font-size: clamp(0.55rem, 2vw, 0.68rem);
+            line-height: 1;
             position: absolute;
             bottom: 3px;
             right: 4px;
@@ -210,12 +216,12 @@
         .door.opened::after {
             content: '✨';
             font-size: clamp(0.62rem, 2.2vw, 0.78rem);
+            line-height: 1;
             position: absolute;
             top: 2px;
             right: 4px;
         }
 
-        /* Kmen stromku */
         .trunk {
             width: clamp(64px, 18vw, 102px);
             height: clamp(32px, 8vw, 46px);
@@ -224,10 +230,11 @@
             border-radius: 10px;
             margin-top: 0.15rem;
             box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
-            display: flex;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
             font-size: 0.85rem;
+            line-height: 1;
             color: #fde68a;
         }
 
@@ -235,12 +242,20 @@
             margin-top: 1.35rem;
             display: flex;
             flex-wrap: wrap;
+            align-items: center;
             justify-content: center;
-            gap: 0.65rem 1rem;
+            gap: 0.65rem 1.15rem;
             font-size: 0.82rem;
             color: var(--text-muted);
             z-index: 2;
             padding: 0 0.5rem;
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            line-height: 1.2;
         }
 
         /* Modální okno se zprávou */
@@ -266,12 +281,15 @@
         .modal-card {
             background: linear-gradient(180deg, #fffdf7 0%, #fef3c7 100%);
             color: var(--opened-text);
-            padding: 2.25rem 1.35rem 1.5rem;
+            padding: 2.35rem 1.35rem 1.45rem;
             border-radius: 22px;
-            max-width: 450px;
+            max-width: 470px;
             width: 100%;
             max-height: 88dvh;
             overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             text-align: center;
             position: relative;
             box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
@@ -284,13 +302,12 @@
             transform: scale(1);
         }
 
-        /* Křížek pro zavření */
         .modal-close-x {
             position: absolute;
-            top: 0.65rem;
-            right: 0.65rem;
-            width: 38px;
-            height: 38px;
+            top: 0.7rem;
+            right: 0.7rem;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
             border: none;
             background: rgba(180, 83, 9, 0.12);
@@ -300,7 +317,7 @@
             font-weight: 700;
             cursor: pointer;
             touch-action: manipulation;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
             transition: background 0.15s ease, transform 0.15s ease;
@@ -315,6 +332,8 @@
         }
 
         .modal-chapter {
+            width: 100%;
+            text-align: center;
             font-size: 0.8rem;
             font-weight: 700;
             text-transform: uppercase;
@@ -324,6 +343,8 @@
         }
 
         .modal-day {
+            width: 100%;
+            text-align: center;
             font-family: 'Caveat', cursive;
             font-size: clamp(2rem, 7vw, 2.35rem);
             color: var(--gold-dark);
@@ -332,33 +353,47 @@
         }
 
         .modal-text {
-            font-size: clamp(1.02rem, 4vw, 1.12rem);
-            line-height: 1.6;
+            width: 100%;
+            text-align: center;
+            font-size: clamp(1rem, 3.9vw, 1.1rem);
+            line-height: 1.62;
             margin-bottom: 1.5rem;
             white-space: pre-line;
             color: #1e293b;
         }
 
+        /* Dokonale srovnaná lišta tlačítek */
         .modal-nav {
-            display: flex;
+            width: 100%;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
             align-items: center;
-            justify-content: space-between;
             gap: 0.5rem;
         }
 
-        .nav-btn {
-            background: rgba(217, 119, 6, 0.14);
-            color: #92400e;
-            border: 1px solid rgba(217, 119, 6, 0.35);
-            padding: 0.7rem 0.9rem;
-            font-size: 0.9rem;
-            font-weight: 700;
+        .nav-btn,
+        .close-btn {
+            min-height: 44px;
             border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            line-height: 1;
+            white-space: nowrap;
             cursor: pointer;
             touch-action: manipulation;
             font-family: 'Quicksand', sans-serif;
-            min-width: 96px;
-            transition: background 0.15s ease, opacity 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
+        }
+
+        .nav-btn {
+            width: 100%;
+            background: rgba(217, 119, 6, 0.14);
+            color: #92400e;
+            border: 1px solid rgba(217, 119, 6, 0.35);
+            padding: 0.65rem 0.75rem;
         }
 
         .nav-btn:disabled {
@@ -368,26 +403,31 @@
 
         .nav-btn:not(:disabled):active {
             background: rgba(217, 119, 6, 0.25);
+            transform: scale(0.97);
         }
 
         .close-btn {
             background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
             color: #fff;
             border: none;
-            padding: 0.72rem 1.35rem;
-            font-size: 0.95rem;
-            font-weight: 700;
-            border-radius: 999px;
-            cursor: pointer;
-            touch-action: manipulation;
-            font-family: 'Quicksand', sans-serif;
+            padding: 0.65rem 1.25rem;
+            min-width: 92px;
             box-shadow: 0 5px 12px rgba(217, 119, 6, 0.35);
-            flex: 1;
-            max-width: 130px;
         }
 
         .close-btn:active {
             transform: scale(0.96);
+        }
+
+        @media (max-width: 390px) {
+            .modal-nav {
+                grid-template-columns: 1fr 1fr;
+            }
+            .close-btn {
+                grid-column: 1 / -1;
+                width: 100%;
+                max-width: none;
+            }
         }
 
         /* Sněžení */
@@ -421,9 +461,9 @@
     <div class="tree-wrapper" id="tree"></div>
 
     <div class="legend">
-        <span>✨ Otevřeno</span>
-        <span>🌟 Dnešní den</span>
-        <span>🔒 Čeká na svůj den</span>
+        <span class="legend-item">✨ Otevřeno</span>
+        <span class="legend-item">🌟 Dnešní den</span>
+        <span class="legend-item">🔒 Čeká na svůj den</span>
     </div>
 
     <div class="modal-overlay" id="modal" role="dialog" aria-modal="true">
@@ -528,7 +568,7 @@
             }
 
             activeDay = day;
-            modalNav.style.display = 'flex';
+            modalNav.style.display = '';
             modalChapter.textContent = `Kapitola ${day} ze 24`;
             modalTitle.textContent = `${day}. prosince ✨`;
             modalMessage.textContent = zpravy[day] || "Tady na tebe čeká hezký den!";
